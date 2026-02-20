@@ -34,7 +34,20 @@ app.use(
     redirect: false,
   }),
 );
-
+// Catch-all для Angular SSR (всё, что не статическое)
+// Вместо app.get('*', ...)
+app.use((req, res, next) => {
+  angularApp
+    .handle(req)
+    .then(response => {
+      if (response) {
+        writeResponseToNodeResponse(response, res);
+      } else {
+        next();
+      }
+    })
+    .catch(next);
+});
 /**
  * Handle all other requests by rendering the Angular application.
  */

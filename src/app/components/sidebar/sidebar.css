@@ -1,0 +1,40 @@
+.sidebar-wrapper {
+  width: 450px;
+  height: 100vh;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+
+.sidebar-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  padding: 1.25rem;
+  overflow: hidden;
+  position: relative;
+  /* Цвет фона важен, чтобы при прозрачности не просвечивало лишнее */
+  background-color: white;
+}
+
+/* Магия Grid: заставляем ВСЕ прямые дочерние div-ы (и старый, и новый)
+  занимать одну и ту же область.
+  Они будут наслаиваться друг на друга автоматически.
+*/
+.sidebar-content > div {
+  grid-area: 1 / 1 / 2 / 2;
+  width: 100%;
+  height: 100%;
+
+  /* Оптимизация производительности */
+  will-change: transform, opacity;
+  /* Гарантирует, что контент внутри не размажется во время анимации */
+  backface-visibility: hidden;
+}
+
+@media (max-width: 500px) {
+  .sidebar-wrapper {
+    width: 100vw;
+  }
+}

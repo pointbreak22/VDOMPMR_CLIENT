@@ -1,0 +1,28 @@
+<div class="sidebar-wrapper flex flex-col h-full bg-white shadow-2xl" [@panelAnimation]="animationParams">
+
+  <div class="sidebar-header grid grid-cols-[3rem_1fr_3rem] items-center p-5 ">
+    <div></div>
+    <h2 class="text-xl font-bold text-center">
+      {{ service.currentTitle() }}
+    </h2>
+    <button (click)="service.close()"
+            class="text-4xl flex justify-end text-custom-gray hover:text-custom-coral transition-all active:scale-90 leading-none">
+      &times;
+    </button>
+  </div>
+
+  <div class="sidebar-content flex-1 relative overflow-hidden">
+    @if (service.currentComponent(); as component) {
+      <div
+        class="h-full w-full p-5"
+        [@contentAnimation]="component"
+      >
+        <ng-container *ngComponentOutlet="component" />
+      </div>
+    } @else {
+      <div class="flex items-center justify-center h-full">
+        <p class="text-gray-400">Загрузка контента...</p>
+      </div>
+    }
+  </div>
+</div>
