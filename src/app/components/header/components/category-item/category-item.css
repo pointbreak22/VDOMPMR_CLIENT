@@ -1,0 +1,14 @@
+.category-node:hover > .submenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Окрашиваем ссылку и анимируем полоску при наведении на узел */
+.category-node:hover > .category-link {
+  color: #fb7185; /* Ваш custom-coral */
+}
+
+.category-node:hover > .category-link .underline-bar {
+  width: 100%;
+}

@@ -5,10 +5,12 @@ import {MenuIcon} from './components/menu-icon/menu-icon';
 import {CategoriesService} from '../../api/generated/services/categories';
 import {CategoryDto} from '../../api/generated/model';
 import {CategoryStore} from '../../core/stores/category.store';
+import {CategoryItemComponent} from './components/category-item/category-item';
+
 
 @Component({
   selector: 'app-header',
-  imports: [NgOptimizedImage, SocialLinks, MenuIcon],
+  imports: [NgOptimizedImage, SocialLinks, MenuIcon, CategoryItemComponent],
   templateUrl: './header.html',
   standalone: true,
   styleUrl: './header.css',

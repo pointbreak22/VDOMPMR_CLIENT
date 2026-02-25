@@ -1,15 +1,12 @@
-<div class="hidden md:block w-full max-w-[1200px] mx-auto px-4 sm:px-6 overflow-hidden">
+<div class="hidden md:block w-full max-w-[1200px] mx-auto px-4 sm:px-6 overflow-visible">
 
   <app-social-links/>
 
   <div class="flex items-center justify-between gap-2 md:gap-4 lg:gap-6 text-custom-black font-medium uppercase tracking-wider mt-4">
 
-    <div class="hidden md:flex items-center gap-2 lg:gap-4 text-[11px] lg:text-sm xl:text-base">
+    <div class="hidden md:flex items-center gap-2 lg:gap-4 text-[11px] lg:text-sm xl:text-base ">
       @for (cat of categoryStore.categories(); track cat.id) {
-        <a href="#" class="group relative py-1 hover:text-custom-coral transition-colors duration-300 whitespace-nowrap">
-          {{ cat.name }}
-          <span class="absolute left-0 bottom-0 w-0 h-[2px] bg-custom-coral transition-all duration-300 group-hover:w-full"></span>
-        </a>
+        <app-category-item [category]="cat"/>
       }
     </div>
 

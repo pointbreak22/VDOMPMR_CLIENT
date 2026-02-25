@@ -1,0 +1,67 @@
+.dropdown-container {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+
+.select-box {
+  border: 1px solid #767676;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fff;
+}
+
+.arrow {
+  font-size: 10px;
+  color: #666;
+  transition: transform 0.2s;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+.options-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #767676;
+  border-top: none;
+  background: #fff;
+  max-height: 450px; /* Высота как на скрине */
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.option-row {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.option-row:hover {
+  background-color: #858585; /* Серый цвет выделения */
+  color: #fff;
+}
+
+/* Стилизация скроллбара как в Windows/Chrome */
+.options-list::-webkit-scrollbar {
+  width: 8px;
+}
+.options-list::-webkit-scrollbar-thumb {
+  background: #cdcdcd;
+  border-radius: 4px;
+}
+.options-list::-webkit-scrollbar-thumb:hover {
+  background: #a6a6a6;
+}

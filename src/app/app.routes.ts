@@ -4,7 +4,8 @@ import {AdminLayout} from './layouts/admin-layout/admin-layout';
 import {authGuard} from './core/guards/auth-guard';
 import {Orders} from './pages/orders/orders';
 import {roleGuard} from './core/guards/role-guard';
-import {Callback} from './auth/callback/callback';
+import {Callback} from './pages/callback/callback';
+
 
 export const routes: Routes = [
 

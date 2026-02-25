@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
+import {AuthorizationService} from '../../services/authorization-service';
 
 @Component({
   selector: 'app-my-page',
@@ -7,5 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './my-page.component.css',
 })
 export class MyPage {
+  authorizationService = inject(AuthorizationService);
 
+  isAdmin = computed(() => this.authorizationService.hasRole("Admin"));
 }

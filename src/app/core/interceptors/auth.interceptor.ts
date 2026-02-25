@@ -3,45 +3,79 @@ import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { catchError, throwError } from 'rxjs';
 import { OAuthService } from 'angular-oauth2-oidc';
-
 import { environment } from '../../../environments/environment';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const platformId = inject(PLATFORM_ID);
-  const oauthService = inject(OAuthService);
 
-  // 🔹 SSR — пропускаем
+  /**
+   * SSR — ничего не делаем
+   * Важно: НЕ инжектим OAuthService до этой проверки
+   */
   if (!isPlatformBrowser(platformId)) {
     return next(req);
   }
 
-  const token = oauthService.getAccessToken();
-  const isAuthenticated = oauthService.hasValidAccessToken();
+  /**
+   * Инжектим ТОЛЬКО в браузере
+   */
+  const oauthService = inject(OAuthService);
 
-  const isApiUrl =
-    req.url.startsWith(environment.apiUrl) ||
-    req.url.startsWith('/api');
+  const token = oauthService.getAccessToken();
+
+  const isAuthRequest = req.url.includes('/connect/') || req.url.includes('/.well-known/');
 
   let authReq = req;
-
-  if (token && isAuthenticated && isApiUrl) {
+  if (token && !isAuthRequest) { // Не шлем токен на эндпоинты авторизации самого сервера
     authReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
-      }
+      setHeaders: { Authorization: `Bearer ${token}` }
     });
   }
-
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
-
-      if (error.status === 401) {
-        // если токен просрочен — делаем logout через OAuth
-        oauthService.logOut();
+      // Вызываем logout только если это был запрос к данным API,
+      // а не ошибка при попытке авторизоваться
+      if (error.status === 401 && !isAuthRequest) {
+        // Вместо жесткого logout лучше просто уведомить систему
+        // oauthService.logOut();
       }
-
       return throwError(() => error);
     })
   );
+  // const isAuthenticated = oauthService.hasValidAccessToken();
+  //
+  // const isApiUrl =
+  //   req.url.startsWith(environment.apiUrl) ||
+  //   req.url.startsWith('/api');
+  //
+  // let authReq = req;
+  //
+  // /**
+  //  * Добавляем Authorization header только если:
+  //  * - есть токен
+  //  * - токен валиден
+  //  * - это запрос к API
+  //  */
+  // if (token && isAuthenticated && isApiUrl) {
+  //   authReq = req.clone({
+  //     setHeaders: {
+  //       Authorization: `Bearer ${token}`
+  //     }
+  //   });
+  // }
+  //
+  // return next(authReq).pipe(
+  //   catchError((error: HttpErrorResponse) => {
+  //
+  //     /**
+  //      * Если 401 — делаем logout (только в браузере)
+  //      */
+  //     if (error.status === 401) {
+  //       oauthService.logOut();
+  //     }
+  //
+  //     return throwError(() => error);
+  //   })
+  // );
 };

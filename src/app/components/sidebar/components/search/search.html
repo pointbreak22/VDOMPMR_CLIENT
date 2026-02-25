@@ -1,0 +1,28 @@
+<div class="dropdown-container">
+  <div class="select-box" (click)="toggle()">
+    <span>{{ selectedCategoryName() }}</span>
+    <span class="arrow" [class.open]="isOpen()">▼</span>
+  </div>
+
+  @if (isOpen()) {
+    <div class="options-list">
+      <ng-container *ngTemplateOutlet="tree; context: { $implicit: categoryStore.categories(), level: 0 }">
+      </ng-container>
+    </div>
+  }
+</div>
+
+<ng-template #tree let-items let-level="level">
+  @for (cat of items; track cat.id) {
+    <div class="option-row"
+         (click)="select(cat)"
+         [style.padding-left.px]="level * 20 + 12">
+      {{ cat.name }}
+    </div>
+
+    @if (cat.children && cat.children.length > 0) {
+      <ng-container *ngTemplateOutlet="tree; context: { $implicit: cat.children, level: level + 1 }">
+      </ng-container>
+    }
+  }
+</ng-template>

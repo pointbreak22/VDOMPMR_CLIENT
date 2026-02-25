@@ -21,7 +21,5 @@ export interface ProductDto {
   itemsPerPack: number | string;
   unit: string;
   categoryId: string;
-  /** @nullable */
-  subcategoryId: string | null;
   parameters: ParameterDto[];
 }
